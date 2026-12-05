@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ClockApp.Controls"
+             x:Class="ClockApp.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="Black">
+
+    <Grid RowDefinitions="*,*,Auto" Padding="16" RowSpacing="12">
+
+        <controls:ClockView Grid.Row="0" DigitColor="Cyan" />
+
+        <controls:SegmentDisplay x:Name="StopwatchDisplay"
+                                 Grid.Row="1"
+                                 DigitColor="LimeGreen"
+                                 Text="00:00.00" />
+
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="Center" Spacing="16">
+            <Button x:Name="StartStopButton" Text="Старт" WidthRequest="140" Clicked="OnStartStop" />
+            <Button Text="Сброс" WidthRequest="140" Clicked="OnReset" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>
